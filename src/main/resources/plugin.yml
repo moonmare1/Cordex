@@ -1,0 +1,54 @@
+name: Cordex
+version: ${project.version}
+main: me.moonmare1.cordex.Cordex
+api-version: '26.1'
+author: moonmare1
+description: Cordex — Discord verification, whitelist and player authentication
+
+commands:
+  verify:
+    description: Manually verify a player
+    usage: /verify <player> <discord_id>
+    permission: cordex.verify
+  cordex:
+    description: Cordex administration
+    usage: /cordex log [count] | resetpassword <player> [confirm] | recovery list|approve|deny | premium off <player>
+    permission: cordex.admin
+  premium:
+    description: Licensed login for your nickname (offline-mode servers)
+    usage: /premium on|off|status
+    permission: cordex.premium
+  recovery:
+    description: Cancel a recovery request made for your account
+    usage: /recovery cancel
+    permission: cordex.recovery
+  password:
+    description: Change your password
+    usage: /password
+    permission: cordex.password
+
+permissions:
+  cordex.verify:
+    description: Allows manual verification of players
+    default: op
+  cordex.admin:
+    description: Allows viewing the security log and administration commands
+    default: op
+  cordex.admin.resetpassword:
+    description: Allows forcing a password reset for a player
+    default: op
+  cordex.password:
+    description: Allows changing your own password
+    default: true
+  cordex.admin.recovery:
+    description: Allows deciding access recovery requests
+    default: op
+  cordex.recovery:
+    description: Allows cancelling a recovery request made for your own account
+    default: true
+  cordex.premium:
+    description: Allows switching licensed login on or off for your own nickname
+    default: true
+  cordex.admin.premium:
+    description: Allows switching licensed login off for another player
+    default: op
